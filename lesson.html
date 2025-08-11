@@ -1,0 +1,331 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;Past Tense Adventures&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Tailwind CSS CDN --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-family: 'Inter', sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #f3f4f6;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>justify-content: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>min-height: 100vh;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 1rem;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.container {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>max-width: 800px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.flashcard {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>perspective: 1000px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.flashcard-inner {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: relative;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>height: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: transform 0.6s;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transform-style: preserve-3d;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.flashcard.is-flipped .flashcard-inner {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transform: rotateY(180deg);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.flashcard-front, .flashcard-back {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: absolute;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>height: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>-webkit-backface-visibility: hidden;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>backface-visibility: hidden;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>justify-content: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 1rem;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.flashcard-back {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transform: rotateY(180deg);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.fade-out {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>animation: fadeOut 1s forwards;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>@keyframes fadeOut {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>from { opacity: 1; transform: translateY(0); }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>to { opacity: 0; transform: translateY(-20px); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body class="bg-gray-100 flex items-center justify-center min-h-screen p-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="app" class="container bg-white rounded-2xl shadow-xl p-8 md:p-12 text-center transform transition-all duration-300"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Main content will be injected here by JavaScript --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.addEventListener('DOMContentLoaded', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Main application container</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const app = document.getElementById('app');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Data for the lesson, including irregular verbs and exercises</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const lessons = [</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>type: 'intro',</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>title: 'Welcome to Past Tense Adventures!',</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>text: 'Let’s learn how to talk about things that happened yesterday, last week, or a long time ago. We will focus on some special verbs called **irregular verbs**.',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>type: 'flashcards',</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>title: 'Irregular Verb Flashcards',</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>text: 'Click on a card to see its past tense form. Try to say the words out loud!',</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>verbs: [</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>{ present: 'go', past: 'went' },</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>{ present: 'see', past: 'saw' },</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>{ present: 'have', past: 'had' },</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>{ present: 'eat', past: 'ate' },</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>{ present: 'drink', past: 'drank' },</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>{ present: 'sleep', past: 'slept' },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>]</p>
+<p class="p1"><span class="Apple-converted-space">                </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>type: 'exercise',</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>title: 'Fill in the Blanks',</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>text: 'Complete the sentences using the correct past tense of the verb in parentheses.',</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>exercises: [</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>{ sentence: 'Last night, I (go) to the movies.', answer: 'went' },</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>{ sentence: 'She (see) her friend at the park yesterday.', answer: 'saw' },</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>{ sentence: 'We (have) a great time at the party.', answer: 'had' },</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>{ sentence: 'He (eat) a delicious pizza.', answer: 'ate' },</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>{ sentence: 'They (drink) some water after the game.', answer: 'drank' },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>]</p>
+<p class="p1"><span class="Apple-converted-space">                </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>type: 'speaking',</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>title: 'Your Turn to Talk!',</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>text: 'Answer the following questions about your past. Say your answers out loud to practice.',</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>questions: [</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>'What did you eat for breakfast this morning?',</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>'Where did you go last weekend?',</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>'What did you do yesterday?',</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>]</p>
+<p class="p1"><span class="Apple-converted-space">                </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>type: 'final',</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>title: 'Congratulations!',</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>text: 'You have finished the lesson. You are now a Past Tense Master! Keep practicing!',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>let currentLessonIndex = 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>let currentExerciseIndex = 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>let speakingQuestionIndex = 0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Function to render the current lesson step</p>
+<p class="p1"><span class="Apple-converted-space">            </span>function renderLesson() {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const lesson = lessons[currentLessonIndex];</p>
+<p class="p1"><span class="Apple-converted-space">                </span>app.innerHTML = ''; // Clear previous content</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Create a basic structure for the lesson</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const lessonContainer = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>lessonContainer.className = 'flex flex-col items-center space-y-6';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>const title = document.createElement('h2');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>title.className = 'text-3xl md:text-4xl font-bold text-gray-800 animate-fade-in';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>title.textContent = lesson.title;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>lessonContainer.appendChild(title);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>const text = document.createElement('p');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>text.className = 'text-lg text-gray-600 mb-6 max-w-prose animate-fade-in';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>text.innerHTML = lesson.text;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>lessonContainer.appendChild(text);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Add content specific to the lesson type</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (lesson.type === 'intro' || lesson.type === 'final') {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const nextButton = createButton('Start Lesson!', nextLesson);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>lessonContainer.appendChild(nextButton);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} else if (lesson.type === 'flashcards') {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>renderFlashcards(lessonContainer, lesson.verbs);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} else if (lesson.type === 'exercise') {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>renderExercise(lessonContainer, lesson.exercises);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} else if (lesson.type === 'speaking') {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>renderSpeaking(lessonContainer, lesson.questions);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>app.appendChild(lessonContainer);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Function to create a button with common styling</p>
+<p class="p1"><span class="Apple-converted-space">            </span>function createButton(text, onClick) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const button = document.createElement('button');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>button.className = 'px-6 py-3 bg-indigo-600 text-white font-bold rounded-full shadow-lg hover:bg-indigo-700 transition duration-300 transform hover:scale-105';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>button.textContent = text;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>button.addEventListener('click', onClick);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return button;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Handles moving to the next lesson or the next item within a lesson</p>
+<p class="p1"><span class="Apple-converted-space">            </span>function nextLesson() {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Animate fade-out before changing content</p>
+<p class="p1"><span class="Apple-converted-space">                </span>app.classList.add('fade-out');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>setTimeout(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>app.classList.remove('fade-out');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>currentLessonIndex++;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (currentLessonIndex &lt; lessons.length) {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>renderLesson();</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>// Lesson finished, reset or show final message</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>currentLessonIndex = 0;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>renderLesson();</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}, 500); // Wait for the animation to finish</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Render flashcards</p>
+<p class="p1"><span class="Apple-converted-space">            </span>function renderFlashcards(container, verbs) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const flashcardGrid = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>flashcardGrid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 w-full';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>verbs.forEach(verb =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const flashcard = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>flashcard.className = 'flashcard bg-white rounded-xl shadow-md';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const flashcardInner = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>flashcardInner.className = 'flashcard-inner h-32';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const front = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>front.className = 'flashcard-front bg-blue-500 text-white rounded-xl text-2xl font-semibold';</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>front.textContent = verb.present;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const back = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>back.className = 'flashcard-back bg-indigo-500 text-white rounded-xl text-2xl font-semibold';</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>back.textContent = verb.past;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>flashcardInner.appendChild(front);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>flashcardInner.appendChild(back);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>flashcard.appendChild(flashcardInner);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>flashcard.addEventListener('click', () =&gt; flashcard.classList.toggle('is-flipped'));</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>flashcardGrid.appendChild(flashcard);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>container.appendChild(flashcardGrid);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>container.appendChild(createButton('I finished!', nextLesson));</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Render exercises</p>
+<p class="p1"><span class="Apple-converted-space">            </span>function renderExercise(container, exercises) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const exerciseData = exercises[currentExerciseIndex];</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (!exerciseData) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>currentExerciseIndex = 0; // Reset for next time</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>return nextLesson();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>const exerciseContainer = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>exerciseContainer.className = 'w-full max-w-md space-y-4';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>const sentence = document.createElement('p');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>sentence.className = 'text-xl font-medium text-gray-700 mb-4';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>sentence.textContent = exerciseData.sentence;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>exerciseContainer.appendChild(sentence);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>const input = document.createElement('input');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>input.type = 'text';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>input.className = 'w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 transition duration-200 text-center';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>input.placeholder = 'Type the past tense here...';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>exerciseContainer.appendChild(input);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>const feedback = document.createElement('p');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>feedback.className = 'text-md font-semibold mt-2';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>exerciseContainer.appendChild(feedback);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>const checkButton = createButton('Check Answer', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const userAnswer = input.value.trim().toLowerCase();</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (userAnswer === exerciseData.answer) {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>feedback.textContent = 'Correct! Great job! 🎉';</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>feedback.className = 'text-md font-semibold mt-2 text-green-600';</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>setTimeout(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>currentExerciseIndex++;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>renderExercise(container, exercises);</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>}, 1500);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>feedback.textContent = 'Incorrect. Try again!';</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>feedback.className = 'text-md font-semibold mt-2 text-red-600';</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">                </span>exerciseContainer.appendChild(checkButton);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Clear and re-render the content for the next exercise</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const existingExercise = container.querySelector('.w-full.max-w-md');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (existingExercise) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>existingExercise.classList.add('fade-out');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>setTimeout(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>container.innerHTML = '';</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>container.appendChild(exerciseContainer);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}, 500);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>container.appendChild(exerciseContainer);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Render speaking practice</p>
+<p class="p1"><span class="Apple-converted-space">            </span>function renderSpeaking(container, questions) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const questionData = questions[speakingQuestionIndex];</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (!questionData) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>speakingQuestionIndex = 0; // Reset</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>return nextLesson();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>const speakingContainer = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>speakingContainer.className = 'w-full max-w-lg space-y-4';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>const question = document.createElement('p');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>question.className = 'text-xl font-medium text-gray-700 mb-4';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>question.textContent = questionData;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>speakingContainer.appendChild(question);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>const instruction = document.createElement('p');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>instruction.className = 'text-gray-500 italic';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>instruction.textContent = 'Say your answer out loud to practice speaking. Then click "Next Question."';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>speakingContainer.appendChild(instruction);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>const nextQuestionButton = createButton('Next Question', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>speakingQuestionIndex++;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>renderSpeaking(container, questions);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">                </span>speakingContainer.appendChild(nextQuestionButton);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>const existingSpeaking = container.querySelector('.w-full.max-w-lg');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (existingSpeaking) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>existingSpeaking.classList.add('fade-out');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>setTimeout(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>container.innerHTML = '';</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>container.appendChild(speakingContainer);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}, 500);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>container.appendChild(speakingContainer);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Start the lesson</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderLesson();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
